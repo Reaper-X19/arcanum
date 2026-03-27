@@ -1,0 +1,691 @@
+{
+  "paths": [
+    { "id": "linux", "name": "Linux Mastery", "tag": "[LINUX]" },
+    { "id": "emacs", "name": "Emacs", "tag": "[EMACS]" },
+    { "id": "vim", "name": "Vim/Neovim", "tag": "[VIM]" },
+    { "id": "tools", "name": "Cyber Tools", "tag": "[TOOLS]" },
+    { "id": "prog", "name": "Programming", "tag": "[PROG]" },
+    { "id": "cp", "name": "Competitive Programming", "tag": "[CP]" },
+    { "id": "ps", "name": "Problem Solving", "tag": "[PS]" },
+    { "id": "swe", "name": "SWE Practices", "tag": "[SWE]" },
+    { "id": "interview", "name": "Interview Cracking", "tag": "[INTERVIEW]" }
+  ],
+  "tips": [
+    {
+      "id": "linux-001",
+      "path": "linux",
+      "title": "Use fd instead of find for faster file searches",
+      "body": "fd is a modern, user-friendly alternative to find. It's 5-10x faster due to parallel directory traversal and ignores .gitignore entries by default. Supports regex out of the box.",
+      "command": "fd 'pattern' /path/to/search",
+      "tags": ["cli", "productivity", "search"]
+    },
+    {
+      "id": "linux-002",
+      "path": "linux",
+      "title": "Use ripgrep (rg) instead of grep for code search",
+      "body": "ripgrep recursively searches directories, respects .gitignore, and is significantly faster than grep. Use -t flag to filter by file type.",
+      "command": "rg 'search_term' --type rust -C 3",
+      "tags": ["cli", "search", "grep"]
+    },
+    {
+      "id": "linux-003",
+      "path": "linux",
+      "title": "Master tmux session management",
+      "body": "Keep persistent terminal sessions that survive SSH disconnections. Create named sessions, split panes vertically/horizontally, and detach/reattach freely.",
+      "command": "tmux new -s work && tmux attach -t work",
+      "tags": ["tmux", "terminal", "sessions"]
+    },
+    {
+      "id": "linux-004",
+      "path": "linux",
+      "title": "Explore /proc for real-time system info",
+      "body": "The /proc filesystem is a virtual filesystem providing process and kernel info. /proc/cpuinfo shows CPU details, /proc/meminfo shows memory, and /proc/<pid>/status shows per-process info.",
+      "command": "cat /proc/cpuinfo | grep 'model name' | head -1",
+      "tags": ["linux", "kernel", "sysadmin"]
+    },
+    {
+      "id": "linux-005",
+      "path": "linux",
+      "title": "Trace system calls with strace",
+      "body": "strace intercepts and records system calls made by a process. Essential for debugging why a program fails — shows file opens, network calls, and permission errors in real-time.",
+      "command": "strace -f -e trace=network,file ./my_program",
+      "tags": ["debugging", "syscalls", "tracing"]
+    },
+    {
+      "id": "linux-006",
+      "path": "linux",
+      "title": "Find open files and network connections with lsof",
+      "body": "lsof lists all open files, sockets, and pipes. Find which process is using a port, who has a file locked, or what network connections a process has open.",
+      "command": "lsof -i :8080",
+      "tags": ["networking", "debugging", "sysadmin"]
+    },
+    {
+      "id": "linux-007",
+      "path": "linux",
+      "title": "Use systemctl to manage services like a pro",
+      "body": "systemctl controls systemd services. Check status, enable at boot, view logs with journalctl. Use 'mask' to completely prevent a service from starting.",
+      "command": "systemctl status nginx && journalctl -u nginx -f",
+      "tags": ["systemd", "services", "sysadmin"]
+    },
+    {
+      "id": "linux-008",
+      "path": "linux",
+      "title": "SSH tunneling for secure port forwarding",
+      "body": "Forward a remote port to your local machine through an encrypted SSH tunnel. Essential for accessing services behind firewalls or on remote servers.",
+      "command": "ssh -L 8080:localhost:3000 user@remote-server",
+      "tags": ["ssh", "networking", "security"]
+    },
+    {
+      "id": "linux-009",
+      "path": "linux",
+      "title": "Use ncdu for interactive disk usage analysis",
+      "body": "ncdu scans directories and presents an interactive ncurses interface showing disk usage. Navigate folders and delete files directly. Much more intuitive than du.",
+      "command": "ncdu / --exclude /proc --exclude /sys",
+      "tags": ["disk", "storage", "cli"]
+    },
+    {
+      "id": "linux-010",
+      "path": "linux",
+      "title": "Create shell aliases for repetitive commands",
+      "body": "Add aliases to your .bashrc or .zshrc to save keystrokes. Use functions for more complex operations that need arguments.",
+      "command": "alias gs='git status' && alias ll='ls -alFh --color=auto'",
+      "tags": ["shell", "productivity", "config"]
+    },
+    {
+      "id": "emacs-001",
+      "path": "emacs",
+      "title": "Evil mode: Vim keybindings in Emacs",
+      "body": "evil-mode brings Vim's modal editing to Emacs. Get the best of both worlds — Vim's efficient editing with Emacs' extensibility. Install via use-package.",
+      "command": "(use-package evil :ensure t :init (evil-mode 1))",
+      "tags": ["evil", "keybindings", "modal"]
+    },
+    {
+      "id": "emacs-002",
+      "path": "emacs",
+      "title": "Org-mode for notes, tasks, and literate programming",
+      "body": "Org-mode is Emacs' killer feature. Write structured notes, manage TODO lists with priorities, create tables, and execute code blocks inline. Export to HTML, PDF, or LaTeX.",
+      "command": "C-c C-t (cycle TODO state) | C-c C-s (schedule) | C-c C-e (export)",
+      "tags": ["org-mode", "notes", "productivity"]
+    },
+    {
+      "id": "emacs-003",
+      "path": "emacs",
+      "title": "Magit: the best Git interface ever made",
+      "body": "Magit provides a complete Git porcelain inside Emacs. Stage individual hunks, interactive rebase, branch management, stash operations — all with single-key shortcuts.",
+      "command": "C-x g (magit-status) | s (stage) | c c (commit) | P p (push)",
+      "tags": ["git", "magit", "version-control"]
+    },
+    {
+      "id": "emacs-004",
+      "path": "emacs",
+      "title": "Master buffer management with ibuffer",
+      "body": "ibuffer is a powerful replacement for the default buffer list. Filter buffers by mode, project, or filename. Mark multiple buffers for bulk operations like saving or killing.",
+      "command": "M-x ibuffer | / m (filter by mode) | / n (filter by name)",
+      "tags": ["buffers", "navigation", "workflow"]
+    },
+    {
+      "id": "emacs-005",
+      "path": "emacs",
+      "title": "Record and replay keyboard macros",
+      "body": "Keyboard macros record a sequence of keystrokes and replay them. Perfect for repetitive editing tasks. Name macros to save them permanently.",
+      "command": "F3 (start recording) | F4 (stop/replay) | C-x C-k n (name macro)",
+      "tags": ["macros", "automation", "editing"]
+    },
+    {
+      "id": "emacs-006",
+      "path": "emacs",
+      "title": "Use which-key for discoverability",
+      "body": "which-key displays available keybindings in a popup after you press a prefix key. Helps you learn keybindings organically while working.",
+      "command": "(use-package which-key :ensure t :init (which-key-mode))",
+      "tags": ["discovery", "keybindings", "learning"]
+    },
+    {
+      "id": "emacs-007",
+      "path": "emacs",
+      "title": "Treemacs for project file navigation",
+      "body": "Treemacs provides a tree-style file explorer sidebar. Integrates with projectile for project-aware navigation. Supports file icons and git status indicators.",
+      "command": "M-x treemacs | C-c C-p (projectile integration)",
+      "tags": ["navigation", "files", "sidebar"]
+    },
+    {
+      "id": "emacs-008",
+      "path": "emacs",
+      "title": "LSP mode for IDE-level code intelligence",
+      "body": "lsp-mode connects Emacs to Language Server Protocol servers. Get autocomplete, go-to-definition, find-references, and inline diagnostics for any supported language.",
+      "command": "(use-package lsp-mode :hook (rust-mode . lsp-deferred))",
+      "tags": ["lsp", "ide", "completion"]
+    },
+    {
+      "id": "emacs-009",
+      "path": "emacs",
+      "title": "Use helm or vertico for fuzzy completion",
+      "body": "Replace Emacs' default completion with fuzzy-matching frameworks. Vertico + Orderless provides a minimal, fast completion with out-of-order matching.",
+      "command": "(use-package vertico :ensure t :init (vertico-mode))",
+      "tags": ["completion", "fuzzy", "minibuffer"]
+    },
+    {
+      "id": "emacs-010",
+      "path": "emacs",
+      "title": "TRAMP for remote file editing over SSH",
+      "body": "TRAMP lets you edit remote files as if they were local. Open files on remote servers, edit Docker containers, or even edit files as root — all through Emacs.",
+      "command": "C-x C-f /ssh:user@host:/path/to/file",
+      "tags": ["remote", "ssh", "editing"]
+    },
+    {
+      "id": "vim-001",
+      "path": "vim",
+      "title": "Master text objects for surgical editing",
+      "body": "Text objects let you operate on semantic units: ciw (change inner word), da\" (delete around quotes), yi( (yank inside parens). Combine with any operator for powerful editing.",
+      "command": "ci\" (change inside quotes) | da{ (delete around braces) | vis (select inner sentence)",
+      "tags": ["motions", "editing", "text-objects"]
+    },
+    {
+      "id": "vim-002",
+      "path": "vim",
+      "title": "Use registers for multi-clipboard workflows",
+      "body": "Vim has 26 named registers (a-z) plus special ones. Yank to specific registers to maintain multiple clipboards. The \" register is default, + is system clipboard.",
+      "command": "\"ayy (yank to register a) | \"ap (paste from register a) | :reg (view all)",
+      "tags": ["registers", "clipboard", "workflow"]
+    },
+    {
+      "id": "vim-003",
+      "path": "vim",
+      "title": "Record macros for complex repetitive edits",
+      "body": "Record a sequence of commands into a register, then replay it any number of times. Perfect for transforming data or applying the same edit across multiple lines.",
+      "command": "qa (start recording to a) | q (stop) | @a (replay) | 100@a (replay 100 times)",
+      "tags": ["macros", "automation", "editing"]
+    },
+    {
+      "id": "vim-004",
+      "path": "vim",
+      "title": "Set up LSP with nvim-lspconfig for IDE features",
+      "body": "Neovim's built-in LSP client with nvim-lspconfig gives you autocomplete, diagnostics, go-to-definition, and more. Add nvim-cmp for completion UI.",
+      "command": "require('lspconfig').rust_analyzer.setup{}",
+      "tags": ["lsp", "neovim", "ide"]
+    },
+    {
+      "id": "vim-005",
+      "path": "vim",
+      "title": "Telescope.nvim for fuzzy finding everything",
+      "body": "Telescope is a highly extensible fuzzy finder. Search files, grep content, browse git branches, LSP symbols, and more. Uses ripgrep and fd under the hood.",
+      "command": "<leader>ff (find files) | <leader>fg (live grep) | <leader>fb (buffers)",
+      "tags": ["telescope", "fuzzy", "search"]
+    },
+    {
+      "id": "vim-006",
+      "path": "vim",
+      "title": "lazy.nvim for fast plugin management",
+      "body": "lazy.nvim is the modern Neovim plugin manager. It lazy-loads plugins on demand, caches everything, and provides a beautiful UI for managing updates.",
+      "command": "require('lazy').setup({ 'nvim-treesitter/nvim-treesitter' })",
+      "tags": ["plugins", "lazy", "config"]
+    },
+    {
+      "id": "vim-007",
+      "path": "vim",
+      "title": "Use marks for fast navigation within files",
+      "body": "Set marks at important locations and jump back instantly. Lowercase marks are file-local, uppercase marks are global across files. ' jumps to line, ` jumps to exact position.",
+      "command": "ma (set mark a) | 'a (jump to mark a) | :marks (list all marks)",
+      "tags": ["navigation", "marks", "movement"]
+    },
+    {
+      "id": "vim-008",
+      "path": "vim",
+      "title": "Global command for bulk line operations",
+      "body": "The :g command executes an Ex command on all lines matching a pattern. Delete all blank lines, indent specific blocks, or move matching lines to end of file.",
+      "command": ":g/pattern/d (delete matching) | :g/TODO/t$ (copy TODOs to end)",
+      "tags": ["ex-commands", "bulk", "patterns"]
+    },
+    {
+      "id": "vim-009",
+      "path": "vim",
+      "title": "Treesitter for semantic syntax highlighting",
+      "body": "nvim-treesitter parses code into a syntax tree for accurate highlighting, indentation, and text objects. Supports incremental parsing for fast updates.",
+      "command": ":TSInstall rust python javascript",
+      "tags": ["treesitter", "highlighting", "parsing"]
+    },
+    {
+      "id": "vim-010",
+      "path": "vim",
+      "title": "Split windows efficiently for multi-file editing",
+      "body": "Use splits to view multiple files simultaneously. Horizontal splits with :sp, vertical with :vs. Navigate with Ctrl-w + h/j/k/l. Resize with Ctrl-w + >/< or =.",
+      "command": ":vs file.rs | Ctrl-w h/j/k/l (navigate) | Ctrl-w = (equalize)",
+      "tags": ["splits", "windows", "layout"]
+    },
+    {
+      "id": "tools-001",
+      "path": "tools",
+      "title": "Nmap SYN scan with service version detection",
+      "body": "SYN scan (-sS) is stealthy and fast. Add -sV for service versions, -O for OS detection, and --script=default for NSE scripts. Use -T4 for speed.",
+      "command": "nmap -sS -sV -O -T4 --top-ports 1000 target.com",
+      "tags": ["nmap", "scanning", "recon"]
+    },
+    {
+      "id": "tools-002",
+      "path": "tools",
+      "title": "Burp Suite: intercept and modify requests",
+      "body": "Configure your browser proxy to 127.0.0.1:8080 and Burp will intercept all HTTP traffic. Modify requests in-flight, replay them with Repeater, and automate with Intruder.",
+      "tags": ["burpsuite", "proxy", "web-testing"]
+    },
+    {
+      "id": "tools-003",
+      "path": "tools",
+      "title": "sqlmap for automated SQL injection testing",
+      "body": "sqlmap automates SQL injection detection and exploitation. It can enumerate databases, dump tables, read files, and even get OS shell access through SQLi.",
+      "command": "sqlmap -u 'http://target.com/page?id=1' --dbs --batch",
+      "tags": ["sqli", "injection", "database"]
+    },
+    {
+      "id": "tools-004",
+      "path": "tools",
+      "title": "ffuf for web fuzzing with custom wordlists",
+      "body": "ffuf is a fast web fuzzer. Discover hidden directories, files, parameters, and virtual hosts. Filter by response code, size, or word count to reduce noise.",
+      "command": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u http://target.com/FUZZ -fc 404",
+      "tags": ["fuzzing", "discovery", "wordlists"]
+    },
+    {
+      "id": "tools-005",
+      "path": "tools",
+      "title": "Nuclei for automated vulnerability scanning",
+      "body": "Nuclei uses YAML templates to scan for vulnerabilities, misconfigurations, and exposed panels. Community templates cover thousands of known issues.",
+      "command": "nuclei -u https://target.com -t cves/ -severity critical,high",
+      "tags": ["nuclei", "scanning", "vulnerabilities"]
+    },
+    {
+      "id": "tools-006",
+      "path": "tools",
+      "title": "Subfinder for passive subdomain enumeration",
+      "body": "Subfinder discovers subdomains using passive sources (APIs, certificate transparency, DNS records). No direct traffic to the target — completely passive.",
+      "command": "subfinder -d target.com -all -o subdomains.txt",
+      "tags": ["recon", "subdomains", "passive"]
+    },
+    {
+      "id": "tools-007",
+      "path": "tools",
+      "title": "httpx for probing live web servers",
+      "body": "httpx takes a list of subdomains and probes them for live HTTP services. Reports status codes, titles, technologies, and content length. Pairs perfectly with subfinder.",
+      "command": "cat subdomains.txt | httpx -sc -title -tech-detect -o live.txt",
+      "tags": ["recon", "probing", "http"]
+    },
+    {
+      "id": "tools-008",
+      "path": "tools",
+      "title": "Hashcat for GPU-accelerated password cracking",
+      "body": "Hashcat uses GPU power to crack password hashes. Supports 300+ hash types, rule-based attacks, and mask attacks for targeted cracking patterns.",
+      "command": "hashcat -m 0 -a 0 hashes.txt wordlist.txt -r rules/best64.rule",
+      "tags": ["cracking", "passwords", "gpu"]
+    },
+    {
+      "id": "tools-009",
+      "path": "tools",
+      "title": "Wireshark display filters for network analysis",
+      "body": "Display filters narrow down captured packets to what matters. Filter by protocol, IP, port, or even specific HTTP methods. Use 'Follow TCP Stream' for full conversations.",
+      "command": "tcp.port == 443 && ip.addr == 10.0.0.1",
+      "tags": ["wireshark", "packets", "network"]
+    },
+    {
+      "id": "tools-010",
+      "path": "tools",
+      "title": "Metasploit for exploit development and testing",
+      "body": "Metasploit Framework provides exploit modules, payloads, and post-exploitation tools. Use 'search' to find exploits by CVE, set options with 'set', and launch with 'exploit'.",
+      "command": "msfconsole -q && search type:exploit cve:2024 && use 0",
+      "tags": ["metasploit", "exploit", "framework"]
+    },
+    {
+      "id": "prog-001",
+      "path": "prog",
+      "title": "SOLID: Single Responsibility Principle",
+      "body": "A class should have only one reason to change. If a class handles both data persistence and business logic, split them. This reduces coupling and makes testing easier.",
+      "tags": ["solid", "design-patterns", "oop"]
+    },
+    {
+      "id": "prog-002",
+      "path": "prog",
+      "title": "Use a profiler before optimizing",
+      "body": "Never guess where the bottleneck is. Use perf (Linux), Instruments (macOS), or language-specific profilers (py-spy, flamegraph-rs). Optimize only what the data shows is slow.",
+      "command": "perf record ./my_program && perf report",
+      "tags": ["performance", "profiling", "optimization"]
+    },
+    {
+      "id": "prog-003",
+      "path": "prog",
+      "title": "Rubber duck debugging works because of encoding",
+      "body": "Explaining code out loud forces you to encode your understanding verbally, which activates different neural pathways than reading. The discrepancy between your mental model and reality becomes obvious.",
+      "tags": ["debugging", "psychology", "technique"]
+    },
+    {
+      "id": "prog-004",
+      "path": "prog",
+      "title": "Composition over inheritance",
+      "body": "Favor composing objects with behaviors over deep inheritance hierarchies. Inheritance creates tight coupling. Composition lets you mix and match capabilities freely.",
+      "tags": ["design-patterns", "oop", "architecture"]
+    },
+    {
+      "id": "prog-005",
+      "path": "prog",
+      "title": "Write tests for behavior, not implementation",
+      "body": "Test what your code does, not how it does it. Tests coupled to implementation details break on every refactor. Focus on inputs and expected outputs.",
+      "tags": ["testing", "tdd", "best-practices"]
+    },
+    {
+      "id": "prog-006",
+      "path": "prog",
+      "title": "Use Result/Option types instead of null",
+      "body": "Null references are the 'billion dollar mistake'. Languages like Rust (Result/Option) and Kotlin (nullable types) force you to handle absence explicitly, preventing null pointer exceptions.",
+      "tags": ["types", "safety", "rust"]
+    },
+    {
+      "id": "prog-007",
+      "path": "prog",
+      "title": "Learn to read stack traces bottom-up",
+      "body": "The most useful frame in a stack trace is usually closest to YOUR code, not the top of the stack. Read bottom-up to find where the error originated in your codebase.",
+      "tags": ["debugging", "errors", "technique"]
+    },
+    {
+      "id": "prog-008",
+      "path": "prog",
+      "title": "Immutability by default reduces bugs",
+      "body": "Declare variables as const/final/let (immutable) by default. Only make them mutable when you have a specific reason. Immutable data is easier to reason about and thread-safe.",
+      "tags": ["functional", "best-practices", "concurrency"]
+    },
+    {
+      "id": "prog-009",
+      "path": "prog",
+      "title": "Master your debugger's conditional breakpoints",
+      "body": "Instead of stepping through 1000 iterations, set a conditional breakpoint that triggers only when your variable hits a specific value. Every modern debugger supports this.",
+      "tags": ["debugging", "tools", "workflow"]
+    },
+    {
+      "id": "prog-010",
+      "path": "prog",
+      "title": "Keep functions under 20 lines",
+      "body": "If a function exceeds 20 lines, it's probably doing too much. Extract helper functions with descriptive names. The function name should tell you what it does without reading the body.",
+      "tags": ["clean-code", "refactoring", "readability"]
+    },
+    {
+      "id": "cp-001",
+      "path": "cp",
+      "title": "Segment Tree for range queries in O(log n)",
+      "body": "Segment trees handle range queries (sum, min, max) and point updates in O(log n). Build in O(n). Essential for problems requiring multiple range operations on arrays.",
+      "command": "void build(int node, int start, int end) { if(start==end) tree[node]=arr[start]; else { int mid=(start+end)/2; build(2*node,start,mid); build(2*node+1,mid+1,end); tree[node]=tree[2*node]+tree[2*node+1]; } }",
+      "tags": ["ds", "trees", "range-queries"]
+    },
+    {
+      "id": "cp-002",
+      "path": "cp",
+      "title": "Binary search on the answer technique",
+      "body": "When the answer is monotonic (if X works, X+1 also works), binary search the answer space. Reduces O(n) search to O(log n). Common in optimization problems.",
+      "tags": ["binary-search", "technique", "optimization"]
+    },
+    {
+      "id": "cp-003",
+      "path": "cp",
+      "title": "DP state transitions: think about what changes",
+      "body": "For dynamic programming, identify what state changes between subproblems. The state is the minimum set of variables that fully describes your current situation. Add dimensions reluctantly.",
+      "tags": ["dp", "technique", "recursion"]
+    },
+    {
+      "id": "cp-004",
+      "path": "cp",
+      "title": "Graph BFS for shortest unweighted paths",
+      "body": "BFS guarantees shortest path in unweighted graphs. Use a queue, mark visited nodes, and track distances. Works in O(V+E). For weighted graphs, use Dijkstra instead.",
+      "command": "queue<int> q; q.push(start); dist[start]=0; while(!q.empty()) { int u=q.front(); q.pop(); for(int v:adj[u]) if(dist[v]==-1) { dist[v]=dist[u]+1; q.push(v); } }",
+      "tags": ["graph", "bfs", "shortest-path"]
+    },
+    {
+      "id": "cp-005",
+      "path": "cp",
+      "title": "Two pointers for O(n) sorted array problems",
+      "body": "Use two pointers moving inward on sorted arrays to find pairs with target sum, or outward for sliding windows. Reduces O(n²) brute force to O(n).",
+      "tags": ["technique", "arrays", "optimization"]
+    },
+    {
+      "id": "cp-006",
+      "path": "cp",
+      "title": "Prefix sums for O(1) range sum queries",
+      "body": "Compute prefix sums once in O(n), then answer any range sum query in O(1). Works for 2D grids too. Foundation for many advanced techniques.",
+      "command": "prefix[0]=0; for(int i=1;i<=n;i++) prefix[i]=prefix[i-1]+arr[i]; // sum(l,r) = prefix[r]-prefix[l-1]",
+      "tags": ["arrays", "prefix-sum", "technique"]
+    },
+    {
+      "id": "cp-007",
+      "path": "cp",
+      "title": "Union-Find for connected components",
+      "body": "Union-Find (Disjoint Set Union) efficiently merges sets and queries connectivity. With path compression + union by rank, operations are nearly O(1) amortized.",
+      "tags": ["ds", "graph", "connectivity"]
+    },
+    {
+      "id": "cp-008",
+      "path": "cp",
+      "title": "Master the O(n log n) sorting trick",
+      "body": "Many problems become trivial after sorting. Meeting intervals, task scheduling, and greedy algorithms often need sorted input. Always consider if sorting helps.",
+      "tags": ["sorting", "greedy", "technique"]
+    },
+    {
+      "id": "cp-009",
+      "path": "cp",
+      "title": "Modular arithmetic for large number problems",
+      "body": "When answers are huge, compute mod 1e9+7 at each step. Properties: (a+b)%m = ((a%m)+(b%m))%m. For modular inverse, use Fermat's little theorem: a^(m-2) mod m.",
+      "tags": ["math", "modular", "number-theory"]
+    },
+    {
+      "id": "cp-010",
+      "path": "cp",
+      "title": "Sliding window for subarray/substring problems",
+      "body": "Maintain a window that expands right and contracts left. Track window state (sum, frequency map, etc.). Solves longest/shortest subarray with constraint problems in O(n).",
+      "tags": ["technique", "arrays", "strings"]
+    },
+    {
+      "id": "ps-001",
+      "path": "ps",
+      "title": "Decompose before you solve",
+      "body": "Break complex problems into smaller, independent subproblems. Solve each subproblem in isolation, then compose solutions. If a subproblem is still complex, decompose again.",
+      "tags": ["technique", "thinking", "decomposition"]
+    },
+    {
+      "id": "ps-002",
+      "path": "ps",
+      "title": "First principles thinking: start from axioms",
+      "body": "Strip away assumptions until you reach fundamental truths. Build your solution from these truths upward. Prevents being trapped by conventional approaches that may not apply.",
+      "tags": ["thinking", "mental-model", "innovation"]
+    },
+    {
+      "id": "ps-003",
+      "path": "ps",
+      "title": "Solve a simpler version first",
+      "body": "If a problem has N dimensions of complexity, fix N-1 and solve for 1. Gradually add complexity back. The simplified solution often generalizes or reveals the key insight.",
+      "tags": ["technique", "simplification", "strategy"]
+    },
+    {
+      "id": "ps-004",
+      "path": "ps",
+      "title": "Work backwards from the desired output",
+      "body": "Start with the answer format and reason backward about what computation produces it. Often reveals the algorithm structure more clearly than forward reasoning.",
+      "tags": ["technique", "reverse", "thinking"]
+    },
+    {
+      "id": "ps-005",
+      "path": "ps",
+      "title": "Draw it out: visualize the problem",
+      "body": "Diagrams, state machines, and flowcharts externalize your thinking. Drawing a graph, tree, or grid often makes patterns obvious that are invisible in text form.",
+      "tags": ["visualization", "technique", "understanding"]
+    },
+    {
+      "id": "ps-006",
+      "path": "ps",
+      "title": "The rubber duck method for debugging logic",
+      "body": "Explain your solution step by step to an imaginary audience (or a rubber duck). The act of articulation forces precision and exposes gaps in your reasoning.",
+      "tags": ["debugging", "communication", "technique"]
+    },
+    {
+      "id": "ps-007",
+      "path": "ps",
+      "title": "Identify invariants to check correctness",
+      "body": "An invariant is a condition that must always be true. After each operation, check: does the invariant still hold? If not, you've found a bug. Loop invariants are especially powerful.",
+      "tags": ["correctness", "invariants", "verification"]
+    },
+    {
+      "id": "ps-008",
+      "path": "ps",
+      "title": "Use constraints to guide your approach",
+      "body": "N ≤ 100 suggests O(n³). N ≤ 10⁵ suggests O(n log n). N ≤ 10⁶ suggests O(n). The input size constraints tell you which algorithmic family to look at.",
+      "tags": ["complexity", "constraints", "strategy"]
+    },
+    {
+      "id": "ps-009",
+      "path": "ps",
+      "title": "Test with edge cases immediately",
+      "body": "Before coding, think about boundaries: empty input, single element, all same values, maximum size, negative numbers. These catch 80% of bugs before you submit.",
+      "tags": ["testing", "edge-cases", "debugging"]
+    },
+    {
+      "id": "ps-010",
+      "path": "ps",
+      "title": "Learn to recognize problem patterns",
+      "body": "Most problems are variations of 15-20 core patterns: sliding window, two pointers, BFS/DFS, DP, greedy, divide-and-conquer, etc. Pattern recognition speeds up problem solving dramatically.",
+      "tags": ["patterns", "recognition", "meta-skill"]
+    },
+    {
+      "id": "swe-001",
+      "path": "swe",
+      "title": "Atomic commits: one logical change per commit",
+      "body": "Each commit should contain exactly one logical change. If you need the word 'and' in your commit message, consider splitting into two commits. Makes git bisect and reverts trivial.",
+      "command": "git add -p (stage individual hunks)",
+      "tags": ["git", "commits", "workflow"]
+    },
+    {
+      "id": "swe-002",
+      "path": "swe",
+      "title": "Write conventional commit messages",
+      "body": "Prefix commits with type: feat:, fix:, refactor:, docs:, test:, chore:. Include scope in parentheses. This enables automated changelogs and semantic versioning.",
+      "command": "git commit -m 'feat(auth): add OAuth2 login flow'",
+      "tags": ["git", "conventions", "workflow"]
+    },
+    {
+      "id": "swe-003",
+      "path": "swe",
+      "title": "Code review culture: review the code, not the person",
+      "body": "Good code reviews focus on logic, edge cases, and maintainability — not style preferences. Use 'I suggest' instead of 'You should'. Ask questions to understand intent.",
+      "tags": ["code-review", "culture", "teamwork"]
+    },
+    {
+      "id": "swe-004",
+      "path": "swe",
+      "title": "CI/CD: automate everything between commit and deploy",
+      "body": "Every commit should trigger: lint → test → build → deploy to staging. Manual steps are error-prone. Use GitHub Actions, GitLab CI, or Jenkins. Deploy often, deploy small.",
+      "tags": ["cicd", "automation", "devops"]
+    },
+    {
+      "id": "swe-005",
+      "path": "swe",
+      "title": "System design: start with requirements and constraints",
+      "body": "Before drawing boxes, clarify: users, read/write ratio, latency requirements, data size, availability needs. These constraints determine whether you need a cache, queue, or CDN.",
+      "tags": ["system-design", "architecture", "requirements"]
+    },
+    {
+      "id": "swe-006",
+      "path": "swe",
+      "title": "Use feature flags for safe deployments",
+      "body": "Deploy code behind feature flags to separate deployment from release. Gradually roll out features to percentages of users. Instantly disable broken features without redeploying.",
+      "tags": ["deployment", "feature-flags", "safety"]
+    },
+    {
+      "id": "swe-007",
+      "path": "swe",
+      "title": "Git rebase for clean linear history",
+      "body": "Rebase your feature branch onto main before merging for a clean linear history. Use interactive rebase to squash, reorder, or edit commits. Never rebase shared branches.",
+      "command": "git rebase -i main (interactive rebase onto main)",
+      "tags": ["git", "rebase", "history"]
+    },
+    {
+      "id": "swe-008",
+      "path": "swe",
+      "title": "Database migrations should be backward compatible",
+      "body": "Deploy schema changes in phases: 1) Add new column (nullable), 2) Backfill data, 3) Deploy code using new column, 4) Drop old column. Never break the running application.",
+      "tags": ["database", "migrations", "deployment"]
+    },
+    {
+      "id": "swe-009",
+      "path": "swe",
+      "title": "Observability: logs, metrics, and traces",
+      "body": "Structured JSON logs for debugging. Metrics (Prometheus/Grafana) for dashboards and alerts. Distributed traces (Jaeger/OpenTelemetry) for request flow across services.",
+      "tags": ["observability", "monitoring", "ops"]
+    },
+    {
+      "id": "swe-010",
+      "path": "swe",
+      "title": "Write documentation for the next you",
+      "body": "README: what is this, how to run it. ARCHITECTURE.md: why decisions were made. ADRs: record context for future reference. Your future self is your most important reader.",
+      "tags": ["docs", "writing", "knowledge"]
+    },
+    {
+      "id": "interview-001",
+      "path": "interview",
+      "title": "STAR method for behavioral questions",
+      "body": "Structure answers as: Situation (context), Task (your responsibility), Action (what you did), Result (measurable outcome). Keep each section 2-3 sentences. Practice 8-10 stories.",
+      "tags": ["behavioral", "structure", "storytelling"]
+    },
+    {
+      "id": "interview-002",
+      "path": "interview",
+      "title": "The LeetCode pattern cheat sheet",
+      "body": "Master these 10 patterns and you can solve 90% of DSA questions: 1) Sliding Window 2) Two Pointers 3) Fast/Slow Pointers 4) Merge Intervals 5) BFS/DFS 6) Heap/Top-K 7) Binary Search 8) Backtracking 9) DP 10) Monotonic Stack.",
+      "tags": ["leetcode", "patterns", "dsa"]
+    },
+    {
+      "id": "interview-003",
+      "path": "interview",
+      "title": "Think out loud during coding rounds",
+      "body": "Narrate your thought process. Say 'I'm considering X because...' Interviewers evaluate reasoning, not just the final answer. Silence is a missed opportunity to show thinking.",
+      "tags": ["communication", "technique", "coding"]
+    },
+    {
+      "id": "interview-004",
+      "path": "interview",
+      "title": "Clarify requirements before coding",
+      "body": "Ask about: input constraints, edge cases, expected output format, and whether to optimize for time or space. This shows maturity and prevents solving the wrong problem.",
+      "tags": ["requirements", "clarification", "strategy"]
+    },
+    {
+      "id": "interview-005",
+      "path": "interview",
+      "title": "System design: use the FAANG template",
+      "body": "1) Requirements (5min) 2) API design (5min) 3) High-level architecture (10min) 4) Deep dive on core component (10min) 5) Scaling and bottlenecks (5min). Stay structured.",
+      "tags": ["system-design", "template", "structure"]
+    },
+    {
+      "id": "interview-006",
+      "path": "interview",
+      "title": "Mock interviews: simulate real pressure",
+      "body": "Practice with a timer and a stranger. Use Pramp.com, Interviewing.io, or a study partner. Reading solutions is not the same as solving under time pressure. Practice weekly.",
+      "tags": ["practice", "mock", "preparation"]
+    },
+    {
+      "id": "interview-007",
+      "path": "interview",
+      "title": "Handle 'I don't know' gracefully",
+      "body": "Say: 'I haven't worked with X directly, but based on my experience with Y, I'd approach it by...' Shows intellectual honesty and reasoning ability. Never bluff — interviewers can tell.",
+      "tags": ["honesty", "communication", "strategy"]
+    },
+    {
+      "id": "interview-008",
+      "path": "interview",
+      "title": "Brute force first, then optimize",
+      "body": "Always start with a working brute-force solution, even if it's O(n²). This proves you understand the problem. Then analyze time complexity and optimize step by step.",
+      "tags": ["technique", "coding", "optimization"]
+    },
+    {
+      "id": "interview-009",
+      "path": "interview",
+      "title": "Prepare 3 questions to ask the interviewer",
+      "body": "1) What does a typical day look like on this team? 2) What's the biggest technical challenge you're currently facing? 3) How do you approach code reviews and knowledge sharing?",
+      "tags": ["questions", "culture", "engagement"]
+    },
+    {
+      "id": "interview-010",
+      "path": "interview",
+      "title": "The 2-week sprint before interviews",
+      "body": "Solve 2-3 LeetCode mediums daily. Review your STAR stories. Do 2 mock system design sessions. Study the company's tech blog. Get consistent sleep. Skip hard problems — focus on mediums.",
+      "tags": ["preparation", "schedule", "strategy"]
+    }
+  ]
+}
